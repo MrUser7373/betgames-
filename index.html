@@ -1,0 +1,233 @@
+html
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>BetGames Signals — Telegram боты для ставок</title>
+    <meta name="description" content="Сигналы на 5 игр Betgames: Колесо Фортуны, Дуэль Костей, 7/42, Битва Ставок, Покер 6+. Математическое преимущество. Сигнал прямо в Telegram.">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background: linear-gradient(135deg, #0a0f1e 0%, #0c1222 100%);
+            color: #eef2ff;
+            line-height: 1.5;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: rgba(18, 25, 45, 0.7);
+            backdrop-filter: blur(2px);
+            border-radius: 32px;
+            padding: 24px 20px 40px;
+            box-shadow: 0 25px 45px -12px rgba(0,0,0,0.5);
+            border: 1px solid rgba(66, 153, 225, 0.2);
+        }
+        h1 {
+            font-size: 1.9rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #fff, #80b3ff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 8px;
+            text-align: center;
+        }
+        .badge {
+            background: #1e2a3e;
+            display: inline-block;
+            padding: 6px 14px;
+            border-radius: 40px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: #9bb9ff;
+            margin-bottom: 20px;
+            text-align: center;
+            width: auto;
+        }
+        .feature-grid {
+            background: #0f172ad9;
+            border-radius: 28px;
+            padding: 20px;
+            margin: 20px 0;
+            border: 1px solid #2d3a5e;
+        }
+        .feature-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 16px;
+            font-size: 1rem;
+        }
+        .feature-item:last-child {
+            margin-bottom: 0;
+        }
+        .check {
+            background: #2b6ef0;
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 14px;
+        }
+        .game-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 20px 0;
+            justify-content: center;
+        }
+        .game-tag {
+            background: #111827;
+            padding: 8px 16px;
+            border-radius: 40px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            border: 1px solid #2d4a7c;
+        }
+        .button {
+            display: block;
+            background: #2b6ef0;
+            color: white;
+            text-align: center;
+            padding: 16px 20px;
+            border-radius: 60px;
+            font-weight: bold;
+            font-size: 1.2rem;
+            text-decoration: none;
+            margin: 24px 0 16px;
+            transition: 0.2s;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(43,110,240,0.3);
+        }
+        .button:hover {
+            background: #1a56d4;
+            transform: scale(0.98);
+        }
+        .button-outline {
+            background: transparent;
+            border: 1.5px solid #2b6ef0;
+            box-shadow: none;
+            color: #bbd4ff;
+        }
+        .link-list {
+            margin: 24px 0 12px;
+        }
+        .link-item {
+            background: #0f172a;
+            margin: 12px 0;
+            padding: 14px 18px;
+            border-radius: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            text-decoration: none;
+            color: white;
+            transition: 0.2s;
+            border: 1px solid #253458;
+        }
+        .link-item span:first-child {
+            font-weight: 500;
+        }
+        .link-item span:last-child {
+            color: #80b3ff;
+            font-size: 0.9rem;
+        }
+        .footer-note {
+            text-align: center;
+            font-size: 0.75rem;
+            color: #6c7a9e;
+            margin-top: 32px;
+            border-top: 1px solid #1f2a44;
+            padding-top: 20px;
+        }
+        .version {
+            background: #00000033;
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 30px;
+            font-size: 0.7rem;
+        }
+        hr {
+            border-color: #1f2a44;
+            margin: 16px 0;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div style="text-align: center;">
+        <div class="version">🤖 TELEGRAM-БОТЫ ДЛЯ BETGAMES v.1.2</div>
+        <h1>📡 Математическое преимущество</h1>
+        <p style="margin-top: 12px; color: #b9c8ff;">Сигнал приходит прямо на телефон!<br>Исключение человеческого фактора.</p>
+    </div>
+
+    <div class="feature-grid">
+        <div class="feature-item"><span class="check">✅</span> Даёт сигнал сразу на 5 игр Betgames!</div>
+        <div class="feature-item"><span class="check">📊</span> Математическое преимущество</div>
+        <div class="feature-item"><span class="check">📱</span> Сигнал приходит прямо на телефон</div>
+        <div class="feature-item"><span class="check">⚡</span> Исключение человеческого фактора</div>
+    </div>
+
+    <div class="game-list">
+        <span class="game-tag">🎡 Колесо Фортуны</span>
+        <span class="game-tag">🎲 Дуэль Костей</span>
+        <span class="game-tag">🔢 7/42</span>
+        <span class="game-tag">⚔️ Битва Ставок</span>
+        <span class="game-tag">♠️ Покер 6+</span>
+    </div>
+
+    <!-- Главная кнопка → связь с админом (Telegram) -->
+    <a href="https://t.me/ваш_логин_админа" class="button" target="_blank" rel="noopener noreferrer">
+        📩 ПО ВСЕМ ВОПРОСАМ — Админ Betgames
+    </a>
+
+    <!-- Кнопка на Telegram-канал / новости -->
+    <a href="https://t.me/ваш_канал" class="button button-outline" target="_blank" rel="noopener noreferrer">
+        📢 Актуальные новости и обновления
+    </a>
+
+    <div class="link-list">
+        <a href="#" class="link-item" id="mirrorLink" onclick="return false;">
+            <span>🏛️ Конторы с поддержкой Betgames</span>
+            <span>➡️ Актуальные зеркала</span>
+        </a>
+        <a href="https://t.me/ваш_чат" class="link-item" target="_blank" rel="noopener noreferrer">
+            <span>🔒 ЗАКРЫТЫЙ TELEGRAM ЧАТ</span>
+            <span>Пишите → ссылка</span>
+        </a>
+    </div>
+
+    <hr>
+    <div style="text-align: center; font-size: 0.85rem; color:#a3bbff;">
+        💰 Принимаем криптовалюту (BTC, USDT)<br>
+        Доступ из любой страны
+    </div>
+    <div class="footer-note">
+        Сделано на основе проверенной стратегии<br>
+        © Betgames Signals
+    </div>
+</div>
+
+<script>
+    const mirrorLink = document.getElementById('mirrorLink');
+    if(mirrorLink) {
+        mirrorLink.addEventListener('click', (e) => {
+            e.preventDefault();
+            alert('🔐 Напишите админу для получения актуальных зеркал: t.me/ваш_логин_админа');
+        });
+    }
+</script>
+</body>
+</html>
